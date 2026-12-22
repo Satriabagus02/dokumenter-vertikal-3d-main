@@ -1,4 +1,14 @@
-# Arsitektur contoh `examples/lapindo/src`
+# Arsitektur `examples/lowpoly/src` (titik awal video baru)
+
+| File | Isi | Yang diganti untuk topik baru |
+|---|---|---|
+| `lowpoly.js` | `buatPanggung(THREE, canvas)`: `createLowPolyCharacter`, dunia, mode langit, 8 animasi. `atur(data)` memasang scene, `gambar(t)` menggambar detik ke-t | benda di `bangunDunia`, animasi baru di `gambar` |
+| `story.js` | `SHOT`: animasi, tokoh, siang/malam, judul tiap 8 detik | semua |
+| `main.js` | `renderAt(t)`, pemutar `requestAnimationFrame`, tombol animasi dan langit, ekspor MP4 | teks di atas gambar, nama file ekspor |
+
+Parameter URL dan cara ekspor sama dengan contoh lama di bawah.
+
+# Arsip: arsitektur contoh `examples/lapindo/src`
 
 | File | Isi | Yang diganti untuk topik baru |
 |---|---|---|

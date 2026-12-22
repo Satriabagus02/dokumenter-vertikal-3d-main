@@ -1,5 +1,5 @@
 {
   "name": "dokumenter-vertikal-3d",
-  "description": "Membuat motion graphic dokumenter vertikal 9:16 di Three.js (satu file HTML, ekspor MP4 1080p/2K/4K bersuara) tentang suatu tempat atau peristiwa — bencana, kecelakaan, tragedi, sejarah kota — dengan riset, naskah ber-hook kuat, narasi VO ElevenLabs yang dikunci per kata, model 3D kendaraan/bangunan nyata (Three.js prosedural, Sculta, Blender, atau GLB pengguna), efek api/asap/ledakan/hancur, SFX, dan caption TikTok/YouTube. Pakai setiap kali diminta video dokumenter 3D, explainer sejarah atau bencana untuk Reels/TikTok/Shorts, lanjutan \"part 2\" dari video sebelumnya, atau \"seperti video Lumpur Lapindo / Tragedi Bintaro\", meski pengguna tidak menyebut Three.js.",
-  "version": "1.1.0"
+  "description": "Membuat motion graphic dokumenter vertikal 9:16 di Three.js (satu file HTML, ekspor MP4 1080p/2K/4K bersuara) tentang suatu tempat atau peristiwa — bencana, kecelakaan, tragedi, sejarah kota — dengan riset, naskah ber-hook kuat, narasi VO ElevenLabs yang dikunci per kata, karakter dan dunia 3D low-poly gaya jadibelajar.io (kepala kotak putih, wajah hanya dua alis, flat shading, dibuat prosedural di Three.js), SFX, dan caption TikTok/YouTube. Pakai setiap kali diminta video dokumenter 3D, explainer sejarah atau bencana untuk Reels/TikTok/Shorts, lanjutan \"part 2\" dari video sebelumnya, atau \"seperti video Lumpur Lapindo / Tragedi Bintaro\", meski pengguna tidak menyebut Three.js.",
+  "version": "2.0.0"
 }

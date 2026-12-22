@@ -1,0 +1,50 @@
+{
+  "gaya": "3D low-poly, kepala kotak putih, wajah hanya dua alis hitam, flat shading",
+  "ekspresi": {
+    "normal": "alis datar",
+    "takut": "alis naik dan miring ke dalam (dipakai juga untuk kaget)",
+    "marah": "alis turun miring (dipakai juga untuk jutek)",
+    "sedih": "alis turun ke dalam"
+  },
+  "karakter": [
+    {
+      "nama": "Andi",
+      "peran": "Korban",
+      "umur": 34,
+      "sifat": "sabar",
+      "baju": "#2e7d32",
+      "bajuTeks": "kaus hijau",
+      "aksesoris": [{ "jenis": "ransel", "warna": "#ef6c00" }],
+      "aksesorisMalam": ["senter"],
+      "ekspresi": "normal",
+      "ekspresiTersedia": ["normal", "takut", "sedih"],
+      "promptVeo": "Andi: white rounded box head, two black eyebrows only, green shirt, orange backpack, holding a flashlight at night"
+    },
+    {
+      "nama": "Bambang",
+      "peran": "Pelaku",
+      "umur": 45,
+      "sifat": "jutek",
+      "baju": "#c62828",
+      "bajuTeks": "kaus merah",
+      "aksesoris": ["ht"],
+      "aksesorisMalam": [],
+      "ekspresi": "jutek",
+      "ekspresiTersedia": ["jutek", "marah", "takut"],
+      "promptVeo": "Bambang: white rounded box head, two black angry slanted eyebrows only, red shirt, holding a small black walkie-talkie"
+    },
+    {
+      "nama": "Bu RT",
+      "peran": "Penengah",
+      "umur": 58,
+      "sifat": "bijak",
+      "baju": "#7b1fa2",
+      "bajuTeks": "daster ungu",
+      "aksesoris": ["daster", "sanggul", "sapu"],
+      "aksesorisMalam": [],
+      "ekspresi": "normal",
+      "ekspresiTersedia": ["normal", "marah", "sedih"],
+      "promptVeo": "Bu RT: white rounded box head, two black eyebrows only, black hair bun on top, purple house dress, holding a broom"
+    }
+  ]
+}

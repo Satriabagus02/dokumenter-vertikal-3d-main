@@ -1,11 +1,13 @@
 # Gaya visual dan daftar periksa
 
 ## Arah gaya
-Diorama miniatur sinematik: geometri sederhana tapi padat detail (garis genteng, jendela, tiang listrik, kabel), warna per-vertex hangat, bayangan lembut, kabut atmosfer, depth of field, bloom, grain film. Material "pahlawan" (lumpur, air, api) dibuat paling mewah lewat shader; sisanya cukup `MeshStandardMaterial`.
+Low-poly gaya jadibelajar.io: tokoh kepala kotak putih dengan dua alis, rumput kotak-kotak, warna cerah datar, `flatShading`, bayangan lembut, kabut tipis. Mode Siang (biru cerah, awan low-poly) dan Mode Malam / Horor (biru tua, bulan sabit, bintang, kabut). Tanpa shader realistis, pantulan, grain, atau depth of field.
 
 Tipografi: Fraunces (serif) untuk judul, angka, nama tempat; Inter tebal untuk narasi dan label. Aksen kuning tembaga `#f0b45a`, merah `#ff7a55` untuk sisi lawan/gempa, teks `#f6efe2`.
 
-## Kesalahan yang sudah ditemui (cek setiap putaran)
+## Kesalahan yang sudah ditemui di contoh lama (arsip)
+Untuk gaya low-poly, pakai daftar periksa di `model-dan-fx.md`. Tabel ini berlaku untuk `lapindo` dan `bintaro2`.
+
 | Gejala di frame | Penyebab | Perbaikan |
 |---|---|---|
 | Shader gagal: `'uT' undeclared` | `SKYFN`/`NOISE` dipakai sebelum `uniform float uT;` dideklarasikan | deklarasikan uniform SEBELUM menyisipkan potongan GLSL |

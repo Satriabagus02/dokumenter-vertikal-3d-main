@@ -1,60 +1,26 @@
-# Model 3D nyata dan efek kehancuran
+# Model low-poly dan efek
 
-Contoh kerja lengkap: `examples/bintaro2/` (KRL livery KCJ 2013, truk tangki Pertamina, properti perlintasan dan jalan layang).
+Contoh kerja: `examples/lowpoly/`. Jangan pakai model realistis, Sculta, Blender, atau GLB.
 
-## 1. Model kendaraan/bangunan dari foto
+## 1. Aturan bentuk low-poly
+- Material: `MeshStandardMaterial({ flatShading: true, roughness: 1, metalness: 0 })`. Tanpa tekstur foto, tanpa kilap, tanpa tone mapping sinematik (`NoToneMapping`) supaya putih tetap putih.
+- Jumlah segmen sedikit: silinder 6 sampai 8 sisi, bola `IcosahedronGeometry` detail 0 atau 1, batu `DodecahedronGeometry`.
+- Kepala tokoh ±40% tinggi badan. Wajah hanya dua alis.
+- Satu benda, satu warna khas. Bedakan tokoh lewat warna baju dan aksesoris.
+- Barang di tangan ditempel ke grup lengan; arah lengan = sumbu -y, jadi memutar lengan ikut mengarahkan senter.
+- Cone cahaya senter: `ConeGeometry` terbuka, transparan, `depthWrite: false`, berdampingan dengan `SpotLight` yang target-nya anak dari lengan yang sama.
 
-**Rujukan dulu.** Riset livery dan bentuk di tahun kejadian (bukan tahun sekarang), lalu minta foto dari pengguna. Satu foto depan dan satu dari samping sudah cukup. Saat membandingkan, letakkan render dan foto berdampingan dalam satu gambar dan kirim ke pengguna.
+**Daftar periksa**
+- Kepala masih putih di Mode Malam (jangan pakai lampu biru pekat).
+- Alis terlihat di semua shot yang menampilkan wajah.
+- Kepala tokoh tidak saling menembus: jarak antartokoh minimal 0,9 satuan.
+- Bulan, awan, dan nama tokoh tidak tertutup pohon atau terpotong tepi layar di awal shot.
 
-**Yang paling sering dikoreksi pengguna**
-- Muka kereta/bus tidak rata: kaca depan dan panel miring ke belakang, sudut membulat.
-- Bagian bawah depan (rok, kopler, lampu bawah, anti-climber) — detail kecil tapi langsung terlihat beda.
-- Proporsi kaca vs badan, lebar strip livery, posisi logo.
-- Kabin mobil kecil: buat inti kaca lalu atap + pilar berwarna badan di atasnya; perhatikan arah depan (sempat terbalik 180°).
+---
 
-**Pilih jalur pembuatan model** — cek alat yang tersedia di sesi, ambil yang pertama cocok. Semua jalur berakhir sama: sebuah `THREE.Object3D` dengan material bernama, jadi `burnable`, `crushable`, dan api di bawah bekerja untuk model dari jalur mana pun.
+# Arsip: teknik dari `examples/bintaro2/`
 
-| Jalur | Kapan | Hasil |
-|---|---|---|
-| **A. Three.js prosedural** (selalu tersedia) | default bila tidak ada alat 3D lain; juga cocok untuk properti sederhana | fungsi `makeKRL()` dsb. di `src/models.js` yang mengembalikan `Group` |
-| **B. Sculta** (MCP `sculta`) | tersedia di sesi dan bentuknya rumit (muka miring, lekuk badan) | file `.glb` di `models/` |
-| **C. Blender** (MCP Blender atau `blender --background --python`) | pengguna punya Blender | `.glb` lewat `bpy.ops.export_scene.gltf` |
-| **D. GLB dari pengguna/marketplace** | pengguna punya model sendiri | `.glb`; pastikan lisensinya boleh dipakai dan sebutkan sumbernya |
-
-**Jalur A — prosedural Three.js (tanpa alat tambahan)**
-- Satu fungsi per kendaraan di `src/models.js`, satuan meter, depan ke arah +x, dasar di y = 0. Pakai helper `box/cyl/sph/beam/paint/mesh` yang sudah ada di `world.js`.
-- Badan: `ExtrudeGeometry` dari profil samping (`Shape` dengan `quadraticCurveTo` untuk sudut atap dan muka miring), lalu `bevelEnabled` kecil. Ini yang membuat muka kereta/bus tidak kotak.
-- Kaca: bentuk terpisah sedikit menonjol (0,01 m) dengan material bernama `glass` (transparan, gelap). Strip livery: `box` tipis atau warna per-vertex lewat `paint()` di pita ketinggian tertentu.
-- Detail yang menjual kemiripan: rok depan, kopler, lampu, wiper, pantograf, bogie dengan roda, cermin, pegangan pintu. Detail kecil yang banyak > bentuk besar yang sempurna.
-- Material diberi nama (`glass`, `lamp`, `alu`, `body`) dan dibagikan antar-bagian supaya mudah disetel.
-- Model besar bisa dibangun sekali lalu `clone()` (gerbong tengah ×6). Pilihan: simpan ke GLB dengan `GLTFExporter` bila ingin dipakai ulang di proyek lain — tidak wajib.
-
-**Jalur B — Sculta**
-- Z ke atas, satuan meter. Saat diekspor ke Three.js: y Sculta → −z Three.js.
-- `def` dan list tidak bertahan antar-`eval`: tulis ulang helper di setiap panggilan.
-- Nama sumbu dikutip: `axis="x"`. `del("nama")` menerima string.
-- `bevel(...)` gagal setelah `intersect` — bevel dulu, atau lewati bevel.
-- Bila riwayat berisi boolean perkiraan (`SCULTA_BOOLEAN_APPROXIMATE`), panggil `eval` dengan `strict=false`.
-- `export(scene=true)` menulis GLB multi-node; nama node = nama bagian. Satu GLB berisi banyak properti (palang, sinyal, pos jaga, mobil, motor, ruko, rumah, tiang, pilar & dek jalan layang) lalu dipasang sebagai instanced mesh per nama.
-- Beri nama material yang bermakna (`glass`, `alu`, `lamp`, `wiremesh`, `p_siglamp`) supaya bisa disetel setelah dimuat.
-
-**Jalur C — Blender**
-- Blender juga Z ke atas; eksportir glTF otomatis mengubah ke Y ke atas (biarkan opsi "+Y Up" aktif).
-- Terapkan skala/rotasi (`Ctrl+A`) sebelum ekspor, satuan meter, depan ke +X.
-- Nama objek dan material dipertahankan di GLB — beri nama seperti di atas.
-- Tanpa antarmuka: `blender --background file.blend --python-expr "import bpy; bpy.ops.export_scene.gltf(filepath='models/x.glb', export_format='GLB', export_apply=True)"`.
-
-**Jalur D — GLB dari pengguna**
-- Cek skala (meter), arah depan, dan titik pusat; perbaiki di `loadGLB` dengan `scale`/`rotation` bila perlu.
-- Jaga jumlah segitiga wajar (±300 ribu per kendaraan) supaya ekspor 4K tidak terlalu lambat.
-- Pastikan lisensi mengizinkan dipakai di video yang diunggah, dan cantumkan kreditnya di caption.
-
-**Memuat GLB di bundle satu file** (jalur B–D)
-- `build.py` sudah memakai `--loader:.glb=binary`; `import kabBin from '../models/krl_kabin.glb'` menghasilkan `Uint8Array`.
-- `new GLTFLoader().parseAsync(bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength), '')`.
-- Dunia jadi async: `window.ready = buildWorld(scene).then(w => { world = w; })…` — `shot.py` dan ekspor menunggu `window.ready`.
-- Setelah dimuat: kaca `depthWrite=false`, tanpa bayangan, opasitas ±0,55 gelap; emissive ×1,6; aluminium metalness 0,45 / roughness 0,32; kawat jaring diberi UV planar + alphaMap.
-- Saat memusatkan properti berdasarkan bounding box, jangan menurunkan benda yang memang melayang (dek jalan layang sempat jatuh ke tanah).
+Bagian di bawah menjelaskan contoh lama yang realistis. Pakai hanya idenya (waktu kejadian, api, asap), dan gambar ulang bentuknya secara low-poly.
 
 ## 2. Kinematika di `story.js`
 Semua waktu kejadian dalam detik narasi (`TC` benturan, `EXPLODE`, `BURN`, `CLEAN` lompatan waktu, `FLY` jalan layang) dan fungsi posisi murni: `krlX(v)` (melaju lalu mengerem 6 m/s² setelah benturan), `truckThrow(v)` (terpental ±22 m sambil berputar dan rebah), `roll1(v)` (gerbong terguling), `storyClock(v)` (jam di layar). Hitung titik benturan dari geometri (hidung kereta menyentuh tangki), bukan dikira-kira, supaya kontak terlihat di frame.
